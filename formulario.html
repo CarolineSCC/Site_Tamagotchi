@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="imagem/logo.png" type="image/x-icon">
+    <title>formulário</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif ;
+            background-image: linear-gradient(to right, rgb(67, 182, 248), rgb(17, 54, 71));
+        }
+        .box{
+            position:absolute;
+            top: 50%;
+            left:50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 15px;
+            width: 20%;
+            color: white;
+        }
+        fieldset{
+            border: 1.5px solid #ffffff;
+            border-radius: 10PX;
+        }
+        legend{
+            border: 1px solid #2e76ba;
+            padding: 10px;
+            text-align: center;
+            background-color: #2e76ba;
+            border-radius: 8px;
+        }
+        .inputBox{
+            position: relative;
+        }
+        .inputUser{
+            background: none;
+            border: none;
+            border-bottom: 1px solid white;
+            outline: none;
+            color: white;
+            font-size: 15px;
+            width: 100%;
+            letter-spacing: 2px;
+        }
+        .labelImput{
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            pointer-events: none;
+            transition: .5s;
+        }
+        .inputUser:focus ~ .labelImput,
+        .inputUser:valid ~.labelImput{
+            top: -20px;
+            font-size: -12px;
+            color: dodgerblue;
+        }
+        #data_pedido{
+            border: none;
+            padding: 8px;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+        #submit{
+           background-image: linear-gradient(to right, rgb(0, 92, 127), #467cc2);
+            width: 100%;
+            border: none;
+            padding: 15px;
+            color: white;
+            font-size: 15px;
+            cursor:pointer;
+            border-radius: 10px;
+
+        }
+         #submit:hover {
+         background-image: linear-gradient(to right, rgb(0, 92, 127), #274264);
+        }
+
+ @media screen and (max-width: 600px) {
+    .box {
+        width: 70%;
+        position: static;
+        transform: none;
+        margin: 50% auto; 
+    }
+    body {
+        padding: 0;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="box">
+        <form action="https://script.google.com/macros/s/AKfycbyY1H76M3z4FdPNkNUlH8t8W21TIUc2FzQv8y5bk6bExP39oPlHkgkkMU0ZZd86R5w_mQ/exec" method="POST" id="formulario">
+            <fieldset>
+                <legend><b> Pedido Do Cliente </b></legend>
+                <br>
+                <div class="inputBox">
+                    <input type="text" name="nome" id="nome" class="inputUser" required>
+                    <label for="nome" class="labelImput">Nome Completo </label>
+                </div>
+                <br><br>
+                <div class="inputBox">
+                    <input type="email" name="email" id="email" class="inputUser" required>
+                    <label for="email" class="labelImput">Email</label>
+                </div>
+                <br><br>
+                <p>Cor do Tamagotchi:</p>
+                <input type="radio" id="Azul" name="cor" value="Azul" required>
+                <label for="Azul">Azul</label>
+                <br>
+                <input type="radio" id="Rosa" name="cor" value="Rosa" required>
+                <label for="Rosa">Rosa</label>
+                <br>
+                <input type="radio" id="Vermelho" name="cor" value="Vermelho" required>
+                <label for="Vermelho">Vermelho</label>
+                <br><br>
+                <label for="data_pedido"><b>Data do Pedido:</b> </label>
+                <input type="date" name="data_pedido" id="data_pedido" required>
+                <br><br>
+                <input type="submit" name="submit" id="submit" value="Enviar Pedido">
+            </fieldset>
+        </form>
+        </div>
+    <script>
+        // Torna o botão funcional e envia para o Google Sheets
+        const form = document.getElementById("formulario");
+        form.addEventListener("submit", function(e) {
+            e.preventDefault(); // impede o recarregamento da página
+            fetch(form.action, {
+                method: "POST",
+                body: new FormData(form)
+            })
+            .then(() => {
+                alert("✅ Pedido enviado com sucesso!");
+                form.reset();
+            })
+            .catch((error) => {
+                alert("❌ Erro ao enviar: " + error);
+            });
+        });
+    </script>
+</body>
+</html>

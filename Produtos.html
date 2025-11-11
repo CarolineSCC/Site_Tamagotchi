@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ei Watch - Loja Tamagotchi</title>
+  <link rel="icon" href="imagem/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="css/style_produtos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    .estoque-text {
+      font-family: Arial, sans-serif;
+      margin-top: 10px;
+      color: #000000;
+    }
+
+    .buy-button[disabled] {
+      background-color: gray;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <!-- MENU SUPERIOR -->
+  <nav class="mobile-menu">
+  <div class="menu-header">
+    <img src="imagem/logo.png" alt="Logo" class="menu-logo">
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+
+  <ul class="menu-list" id="menuList">
+    <li><a href="index.html">Início</a></li>
+    <li><a href="Produtos.html">Produtos</a></li>
+    <li><a href="instruções.html">Como Jogar</a></li>
+  </ul>
+</nav>
+
+  <!-- CABEÇALHO -->
+  <div class="cabecalho">
+    <h1>EI WATCHI</h1>
+    <p></p>Adote um pet digital!</p>
+  </header>
+
+  <!-- PRODUTOS -->
+<div class="produtos">
+  <div class="produto1">
+    <form action="">
+        <legend><b>Tamagotchi Azul</b></legend>
+        <br>
+        <div class="inputImg">
+          <input type="image" name="imagem_tama" id="imagem_tama" img src="imagem/tama_azul.JPG"  class="img_tama" required>
+        </div>
+        <input type="button" name="button" id="button" value="Fazer Pedido" onclick="window.location.href='formulario.html'">
+    </form>
+  </div>
+  <br>
+  <div class="produto2">
+    <form action="">
+        <legend><b>Tamagotchi Rosa</b></legend>
+        <br>
+        <div class="inputImg">
+          <input type="image" name="imagem_tama" id="imagem_tama" img src="imagem/tama_rosa.JPG"  class="img_tama" required>
+        </div>
+        <input type="button" name="button" id="button" value="Fazer Pedido" onclick="window.location.href='formulario.html'">
+    </form>
+  </div>
+  <br>
+  <div class="produto3">
+    <form action="">
+        <legend><b>Tamagotchi Vermelho</b></legend>
+        <br>
+        <div class="inputImg">
+          <input type="image" name="imagem_tama" id="imagem_tama" img src="imagem/tama_vermelho.JPG"  class="img_tama" required>
+        </div>
+        <input type="button" name="button" id="button" value="Fazer Pedido" onclick="window.location.href='formulario.html'">
+    </form>
+  </div>
+</div>
+
+      
+<br>
+<br>
+<br>
+<br>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <img src="imagem/logo.png" alt="logo">
+      </div>
+
+      <div class="footer-links">
+        <h3>Links Rápidos</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="instruções.html">Como Jogar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <p>Desenvolvedores: Alison Rodrigues, Bárbara Rupp, Beatriz Tomé, Caroline Cruz, Douglas Wallington, Gabrielly Garcia e Guilherme Pesce.</p>
+        <p>⚠️ Este site foi criado para fins pedagógicos e educativos. Todo o conteúdo é apenas ilustrativo e não possui fins comerciais.</p>
+        <p>Senai VolksWagen</p>
+        <div class="footer-bottom">
+          <p>&copy; 2025 Ei Watch. Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+  function toggleMenu() {
+    const menu = document.getElementById("menuList");
+    menu.classList.toggle("active");
+  }
+</script>
+</body>
+</html>

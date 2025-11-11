@@ -1,0 +1,285 @@
+/* ==============================
+   RESET & BASE
+============================== */
+body {
+  margin: 0;
+  font-family: 'Press Start 2P', cursive;
+  background: url('assets/bg-pixel.png') repeat;
+  color: #103173;
+  overflow-x: hidden;
+}
+
+main {
+  margin: 0 auto;
+  margin-bottom: 80px; /* espaço antes do footer */
+}
+
+/* MENU MOBILE PRINCIPAL */
+.mobile-menu {
+  background-color: #2e76ba;
+  padding: 10px 20px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Cabeçalho do menu (logo + botão) */
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-logo {
+  height: 50px;
+}
+
+/* Botão ☰ */
+.menu-toggle {
+  font-size: 28px;
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Lista de links - escondida por padrão */
+.menu-list {
+  list-style: none;
+  padding: 10px 0 0 0;
+  margin: 0;
+  display: none;
+  flex-direction: column;
+}
+
+.menu-list.active {
+  display: flex;
+}
+
+/* Estilo dos links */
+.menu-list li {
+  margin: 10px 0;
+  text-align: left;
+}
+
+.menu-list li a {
+  text-decoration: none;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  padding: 8px 12px;
+  display: block;
+  transition: background 0.3s;
+}
+
+.menu-list li a:hover {
+  background-color: #bedfff;
+  border-radius: 5px;
+}
+
+/* ==============================
+   BACKGROUND ANIMADO
+============================== */
+.background {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: #f5f7fa;
+  z-index: -1;
+  overflow: hidden;
+}
+
+
+/* ==============================
+   HEADER
+============================== */
+.cabecalho {
+  text-align: center;
+  margin-top: 150px;
+}
+.cabecalho h1 {
+  font-size: 45px;
+  color: #6aa8f7;
+  text-shadow: 2px 2px  #000000;
+}
+
+.cabecalho p {
+  font-size: 18px;
+  color: #2e76ba;
+  margin-bottom: 20px;
+}
+
+/* Container principal */
+.produtos {
+  display: flex;
+  flex-direction: column; /* Coloca os produtos em coluna */
+  align-items: center;    /* Centraliza cada produto no eixo horizontal */
+  gap: 20px;              /* Espaço entre os produtos */
+}
+
+/* Estilo de cada produto */
+.produto1, .produto2, .produto3 {
+  background-color: white;
+  border-radius: 15px;
+  width: 250px;
+  color: #467cc2;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 18px;
+  text-align: center;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.img_tama {
+  width: 250PX;
+  border-radius: 10px;
+}
+
+legend {
+  border: 1px solid #467cc2;
+  padding: 10px;
+  text-align: center;
+  border-radius: 8px;
+}
+.inputImg{
+  position: relative;
+}
+
+#button{
+  background-image: linear-gradient(to right, rgb(0, 92, 127), #467cc2);
+  width: 100%;
+  border: none;
+  padding: 15px;
+  color: white;
+  font-size: 15px;
+  cursor:pointer;
+  border-radius: 10px;
+
+}
+#button:hover {
+  background-image: linear-gradient(to right, rgb(0, 92, 127), #274264);
+}
+/* ==============================
+   FOOTER
+============================== */
+.footer {
+  background: linear-gradient(to right, #7a90b6, #2e76ba);
+  color: #fff;
+  padding: 50px 20px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-logo img {
+  width: 70px;
+  margin-bottom: 15px;
+}
+
+.footer h3 {
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links ul li {
+  margin: 8px 0;
+}
+
+.footer-links ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+  color: #ace7ff;
+}
+
+.footer-contact p {
+  margin: 5px 0;
+  line-height: 1.6;
+  max-width: 1000px;
+  font-size: 12px;
+  color: #fff;
+}
+
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 12px;
+}
+
+
+@media (max-width: 576px) {
+
+    /* --- MOBILE MENU --- */
+    .menu-logo {
+      height: 50px; /* Mantém o logo menor e mais adequado */
+    }
+
+    .menu-toggle {
+      font-size: 40px; /* Botão Hamburger com tamanho bom para toque */
+    }
+    
+    .menu-header {
+      padding: 0 15px;
+    }
+    
+    .mobile-menu {
+      padding: 10px 15px;
+    }
+
+    .menu-list li a {
+      font-size: 18px; /* Links do menu em um bom tamanho */
+      padding: 12px 15px;
+    }
+        /* --- FOOTER --- */
+    .footer-container {
+      /* Já está em column, mas garanta alinhamento no centro */
+      text-align: center;
+      align-items: center;
+      font-size: 12px;
+    }
+    .cabecalho {
+        margin-top: 140px; /* Redução adicional */
+    }
+
+    .cabecalho h1 {
+        /* Reduzir o tamanho da fonte para smartphones */
+        font-size: 25px; /* Reduzido */
+    }
+
+    .cabecalho p {
+        /* Reduzir o tamanho da fonte para smartphones */
+        font-size: 14px; /* Reduzido */
+    }
+
+  }
+
+
+
+
